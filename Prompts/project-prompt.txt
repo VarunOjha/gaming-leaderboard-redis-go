@@ -1,0 +1,82 @@
+Project: Real-Time Gaming Leaderboard Backend
+
+Date: January 7, 2026
+
+Requirements:
+=============
+
+I am aiming to create a project that creates the backend for a RealTimeGaming Leaderboard
+
+Services to consider:
+- Go Backend APIs - 1. Post user scores, 2. Display top 10 players, 3. Users rank, 4. display users that are 4 places above and 4 places below
+- Cache (For Skip List operations)
+- Assume Cache is the only backend, create a redis one using Docker
+- Run the apis on a docker container
+- Have scripts with a powershell script to start APIs and Redis Cache
+- ReadMe file
+
+APIs:
+- POST /scores
+- GET /scores
+- GET /scores/{userid}
+- GET /top/scores
+
+Properties:
+- userId
+- gameId
+- score
+- totalscore
+
+Constraints:
+- No Persistent data stores
+
+Deliverables:
+- Create a PS script that starts the API backend docker (check if it is working), same with Redis
+- Create a folder called Prompts and add this prompt text to it
+
+Implementation Details:
+=======================
+
+Project Structure:
+- Go backend with Gorilla Mux router
+- Redis 7 as the only data store (in-memory cache)
+- Docker containerization for both API and Redis
+- Docker Compose for orchestration
+- PowerShell scripts for easy startup and management
+- Comprehensive README with API documentation
+
+Technical Stack:
+- Language: Go 1.21
+- Cache: Redis 7 (Alpine)
+- Router: Gorilla Mux
+- Redis Client: go-redis/redis/v8
+- Container: Docker & Docker Compose
+
+API Endpoints Implemented:
+1. POST /scores - Submit user scores
+2. GET /scores?gameId=... - Get all scores for a game
+3. GET /scores/{userid}?gameId=... - Get user rank with 4 players above and below
+4. GET /top/scores?gameId=... - Get top 10 players
+5. GET /health - Health check endpoint
+
+Data Model:
+- ScoreEntry: userId, gameId, score, totalScore
+- LeaderboardEntry: userId, gameId, totalScore, rank
+- UserRankResponse: user, playersAbove, playersBelow
+
+Redis Operations:
+- Uses Redis Sorted Sets (ZADD, ZREVRANGE, ZREVRANK, ZSCORE)
+- Key pattern: leaderboard:{gameId}
+- User data stored in hashes: user:{gameId}:{userId}
+
+Scripts Created:
+1. start.ps1 - Starts and verifies both Docker containers
+2. stop.ps1 - Stops all containers
+
+Features:
+- Health check with Redis connectivity test
+- Automatic service verification on startup
+- Color-coded console output for status
+- Comprehensive error handling
+- RESTful API design
+- Real-time leaderboard updates
